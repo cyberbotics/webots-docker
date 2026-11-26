@@ -12,7 +12,7 @@ To use the already available image please follow the [Webots installation instru
 Use the following command to build the docker container from the Dockerfile:
 
 ``` bash
-docker build . --file Dockerfile --tag cyberbotics/webots:latest --build-arg WEBOTS_PACKAGE_PREFIX=_ubuntu-22.04
+docker build . --file Dockerfile --tag cyberbotics/webots:latest
 ```
 
 ## Build the Webots.Cloud Images

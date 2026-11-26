@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        BASE_IMAGE: ["nvidia/cuda:11.8.0-base-ubuntu22.04"]
+        BASE_IMAGE: ["nvidia/cuda:13.3.0-base-ubuntu26.04"]
     steps:
     - uses: actions/checkout@v2
     - name: Determine Version
@@ -48,7 +48,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        BASE_IMAGE: ["nvidia/cuda:11.8.0-base-ubuntu22.04"]
+        BASE_IMAGE: ["nvidia/cuda:13.3.0-base-ubuntu26.04"]
     if: github.event_name == 'push'
     steps:
       - uses: actions/checkout@v2
