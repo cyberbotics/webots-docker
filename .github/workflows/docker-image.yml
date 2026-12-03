@@ -44,6 +44,11 @@ jobs:
         docker tag $CLOUD_IMAGE_NAME:$IMAGE_TAG ${{ secrets.DOCKER_USERNAME }}/$CLOUD_IMAGE_NAME:$IMAGE_TAG
         docker push ${{ secrets.DOCKER_USERNAME }}/$IMAGE_NAME:$IMAGE_TAG
         docker push ${{ secrets.DOCKER_USERNAME }}/$CLOUD_IMAGE_NAME:$IMAGE_TAG
+        # the image of the current release, built on the first base image, is also published as `latest`
+        if [ "$WEBOTS_VERSION" == "$DEFAULT_WEBOTS_VERSION" ] && [ "${{ strategy.job-index }}" == "0" ]; then
+          docker tag $IMAGE_NAME:$IMAGE_TAG ${{ secrets.DOCKER_USERNAME }}/$IMAGE_NAME:latest
+          docker push ${{ secrets.DOCKER_USERNAME }}/$IMAGE_NAME:latest
+        fi
   github-publication:
     runs-on: ubuntu-latest
     strategy:
